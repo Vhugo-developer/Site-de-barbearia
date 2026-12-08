@@ -7,63 +7,212 @@
     <title>barbearia_victor.Hugo</title>
 </head>
 <body>
-    
- <div class="conteiner" >   
+    <header class="topo">
+        <button type="button" class="NOME btn-home" aria-label="Voltar para a tela inicial">Victor H. - Barbearia</button>
 
-    
-        <div class="painel_esq" >    
+        <nav class="menu_topo" aria-label="Navegação principal">
+            <button type="button" class="nav-btn" data-screen="historia">Nossa história</button>
+            <button type="button" class="nav-btn" data-screen="servicos">Serviços</button>
+            <button type="button" class="nav-btn" data-screen="galeria">Galeria</button>
+            <button type="button" class="nav-btn" data-screen="barbeiros">Barbeiros</button>
+            <button type="button" class="nav-btn" data-screen="avaliacoes">Avaliações</button>
+        </nav>
 
-            
-            <div class="conteudo_esq">
-                
-                <p class="subtitulo">EST. 2018 - cuidado masculino premium</p>
-            
-                <h1 class="frase_efeito" >ONDE A ARTE DO CORTE<br>
-                     SE ENCONTRA<br>
-                    <span class="terceira_linha">COM A TRADIÇÂO</span>
-                </h1>
-            
-                <p class="introducao">Entre em um mundo onde cada corte conta uma história. Nossos barbeiros experientes combinam técnicas tradicionais com um toque artístico contemporâneo para criar nosso estilo exclusivo</p>
-                
-                <div class="botoes_res" > <a class="reserva" href="https://wa.me/qr/ZRVMF3WNH3QYO1?utm_source=chatgpt.com">Agendar horário</a>
-            
-                    <a class="explore" href="">Explorar serviços</a>
+        <button type="button" class="agende" id="btn-agende-agora">Agende agora</button>
+    </header>
+
+    <main id="app-main">
+        <!-- TELA INICIAL -->
+        <section id="tela-inicial" class="tela ativa">
+            <div class="conteiner">
+                <div class="painel_esq">
+                    <div class="conteudo_esq">
+                        <p class="subtitulo">EST. 2018 - cuidado masculino premium</p>
+
+                        <h1 class="frase_efeito">ONDE A ARTE DO CORTE<br>
+                            SE ENCONTRA<br>
+                            <span class="terceira_linha">COM A TRADIÇÃO</span>
+                        </h1>
+
+                        <p class="introducao">Entre em um mundo onde cada corte conta uma história. Nossos barbeiros experientes combinam técnicas tradicionais com um toque artístico contemporâneo para criar nosso estilo exclusivo</p>
+
+                        <div class="botoes_res">
+                            <a class="reserva" href="https://wa.me/5521987188630" target="_blank" rel="noopener noreferrer">Agendar horário</a>
+                            <button type="button" class="explore" id="btn-explorar-servicos">Explorar serviços</button>
+                        </div>
+                    </div>
                 </div>
-               
+
+                <div class="painel_dir" aria-hidden="true"></div>
             </div>
-        </div>    
+        </section>
 
-        
-        
-        <div class="painel_dir" >
-
-            
-
-
-        </div>    
-
-       
-
-        <div class="topo">
-            <a class="NOME" href="index.html">Victor H. - Barbearia</a>
-            <div class="menu_topo" ><a class="historia" href="">Nossa história</a>
-            
-                <a class="servicos" href="">Serviços</a>
-            
-                <a class="galeria" href="">Galeria</a>
-            
-                <a class="barbeiros" href="">barbeiros</a>
-            
-                <a class="avaliacoes" href="">Avaliações</a>
+        <!-- TELA: NOSSA HISTÓRIA -->
+        <section id="tela-historia" class="tela tela-com-fundo">
+            <div class="overlay-historia">
+                <div class="conteudo-secao">
+                    <p class="subtitulo-secao">NOSSA HISTÓRIA</p>
+                    <h2 class="titulo-secao">Tradição que atravessa gerações</h2>
+                    <p class="texto-secao">
+                        Fundada em 2018 por Victor Hugo, a barbearia nasceu da vontade de resgatar o cuidado clássico do barbeiro tradicional sem abrir mão da precisão do visagismo moderno. O que começou com uma cadeira, navalhas afiadas e conversas francas virou ponto de encontro para quem valoriza estilo, respeito ao tempo e acabamento impecável.
+                    </p>
+                    <p class="texto-secao">
+                        Cada atendimento é pensado como um ritual: toalha quente, alinhamento detalhado e técnicas que unem navalha, tesoura e máquina no ponto exato do seu rosto e do seu dia a dia.
+                    </p>
+                    <div class="acoes-secao">
+                        <button type="button" class="btn-secundario btn-home">Voltar ao início</button>
+                    </div>
+                </div>
             </div>
-            
+        </section>
 
-            <a class="agende" href="https://wa.me/qr/ZRVMF3WNH3QYO1?utm_source=chatgpt.com">Agende agora</a>
+        <!-- TELA: SERVIÇOS -->
+        <section id="tela-servicos" class="tela">
+            <div class="conteudo-secao">
+                <p class="subtitulo-secao">TABELA DE VALORES</p>
+                <h2 class="titulo-secao">Serviços e Cortes</h2>
+                <p class="texto-secao">Confira os valores base dos nossos serviços. Todos incluem finalização caprichada.</p>
 
-        </div>
-        
-            
+                <div class="lista-servicos" id="lista-servicos"></div>
 
- </div>     
+                <div class="acoes-secao">
+                    <button type="button" class="btn-primario" id="btn-ir-agendamento-servicos">Agendar agora</button>
+                    <button type="button" class="btn-secundario btn-home">Voltar ao início</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TELA: GALERIA -->
+        <section id="tela-galeria" class="tela">
+            <div class="galeria-header">
+                <div>
+                    <p class="subtitulo-secao">PORTFÓLIO VISUAL</p>
+                    <h2 class="titulo-secao">Galeria de Cortes</h2>
+                </div>
+
+                <div class="anexar-wrapper">
+                    <button type="button" class="btn-primario" id="btn-anexar-menu">Anexar foto</button>
+                    <ul class="mini-lista-anexar oculto" id="mini-lista-anexar">
+                        <li><button type="button" class="item-anexar" data-slot="1">Anexar foto 1</button></li>
+                        <li><button type="button" class="item-anexar" data-slot="2">Anexar foto 2</button></li>
+                        <li><button type="button" class="item-anexar" data-slot="3">Anexar foto 3</button></li>
+                        <li><button type="button" class="item-anexar" data-slot="4">Anexar foto 4</button></li>
+                        <li><button type="button" class="item-anexar" data-slot="5">Anexar foto 5</button></li>
+                        <li><button type="button" class="item-anexar" data-slot="6">Anexar foto 6</button></li>
+                    </ul>
+                    <input type="file" id="input-foto-galeria" accept="image/*" hidden>
+                </div>
+            </div>
+
+            <div class="galeria-duas-colunas">
+                <div class="coluna-galeria" id="coluna-galeria-esq"></div>
+                <div class="coluna-galeria" id="coluna-galeria-dir"></div>
+            </div>
+
+            <div class="acoes-secao centro">
+                <button type="button" class="btn-secundario btn-home">Voltar ao início</button>
+            </div>
+        </section>
+
+        <!-- TELA: BARBEIROS -->
+        <section id="tela-barbeiros" class="tela">
+            <div class="conteudo-secao">
+                <p class="subtitulo-secao">EQUIPE</p>
+                <h2 class="titulo-secao">Nossos Barbeiros</h2>
+
+                <div id="lista-paineis-barbeiros" class="lista-paineis-barbeiros"></div>
+
+                <div class="acoes-secao centro">
+                    <button type="button" class="btn-primario" id="btn-adicionar-barbeiro">Adicionar mais barbeiros</button>
+                    <button type="button" class="btn-secundario btn-home">Voltar ao início</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TELA: AVALIAÇÕES -->
+        <section id="tela-avaliacoes" class="tela">
+            <div class="conteudo-secao">
+                <p class="subtitulo-secao">EXPERIÊNCIA DOS CLIENTES</p>
+                <h2 class="titulo-secao">Avaliações</h2>
+
+                <div class="resumo-avaliacao">
+                    <span class="nota-destaque">4.9 / 5.0</span>
+                    <span class="estrelas-destaque">★★★★★</span>
+                    <p class="texto-secao">Baseado em avaliações fictícias de clientes da casa.</p>
+                </div>
+
+                <div class="grid-avaliacoes" id="grid-avaliacoes"></div>
+
+                <div class="acoes-secao centro">
+                    <button type="button" class="btn-secundario btn-home">Voltar ao início</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TELA: AGENDE AGORA (CADASTRO/LOGIN + FLUXO DE AGENDAMENTO) -->
+        <section id="tela-agendamento" class="tela">
+            <div class="conteudo-secao agendamento-box">
+                <p class="subtitulo-secao">RESERVA ONLINE</p>
+                <h2 class="titulo-secao">Agende Agora</h2>
+
+                <!-- ETAPA 1: CADASTRO / LOGIN -->
+                <div id="etapa-auth" class="etapa-agendamento">
+                    <p class="texto-secao">Informe seu login, senha e número de telefone para continuar.</p>
+                    <form id="form-auth" class="form-padrao">
+                        <label for="auth-login">Login</label>
+                        <input type="text" id="auth-login" name="login" placeholder="Seu usuário ou nome" required>
+
+                        <label for="auth-senha">Senha</label>
+                        <input type="password" id="auth-senha" name="senha" placeholder="Sua senha" required>
+
+                        <label for="auth-telefone">Número de telefone</label>
+                        <input type="tel" id="auth-telefone" name="telefone" placeholder="(21) 99999-9999" required>
+
+                        <button type="submit" class="btn-primario">Entrar e escolher barbeiro</button>
+                    </form>
+                </div>
+
+                <!-- ETAPA 2: ESCOLHA DO BARBEIRO -->
+                <div id="etapa-barbeiro" class="etapa-agendamento oculto">
+                    <div class="barra-usuario">
+                        <span id="info-usuario-logado"></span>
+                        <button type="button" class="btn-pequeno" id="btn-trocar-conta">Trocar conta</button>
+                    </div>
+                    <h3 class="subtitulo-etapa">1. Escolha um barbeiro disponível</h3>
+                    <div id="opcoes-barbeiros-agendamento" class="opcoes-grid"></div>
+                </div>
+
+                <!-- ETAPA 3: ESCOLHA DO DIA DA SEMANA -->
+                <div id="etapa-dia" class="etapa-agendamento oculto">
+                    <button type="button" class="btn-pequeno voltar-etapa" id="btn-voltar-barbeiros">← Voltar para barbeiros</button>
+                    <h3 class="subtitulo-etapa" id="titulo-etapa-dia">2. Escolha o dia da semana</h3>
+                    <div id="opcoes-dias-semana" class="opcoes-grid"></div>
+                </div>
+
+                <!-- ETAPA 4: ESCOLHA DO HORÁRIO -->
+                <div id="etapa-horario" class="etapa-agendamento oculto">
+                    <button type="button" class="btn-pequeno voltar-etapa" id="btn-voltar-dias">← Voltar para dias da semana</button>
+                    <h3 class="subtitulo-etapa" id="titulo-etapa-horario">3. Escolha um horário disponível</h3>
+                    <div id="opcoes-horarios" class="opcoes-grid"></div>
+                </div>
+
+                <!-- ETAPA 5: CONFIRMAÇÃO -->
+                <div id="etapa-confirmacao" class="etapa-agendamento oculto">
+                    <div class="card-confirmacao">
+                        <p class="mensagem-confirmacao">
+                            agendamento efetuado, uma mensagem sera enviada ao seu whatsapp confirmando seu agendamento
+                        </p>
+                        <p class="detalhes-resumo" id="detalhes-resumo-agendamento"></p>
+                        <div class="acoes-secao centro">
+                            <button type="button" class="btn-primario" id="btn-novo-agendamento">Fazer outro agendamento</button>
+                            <button type="button" class="btn-secundario btn-home">Voltar ao início</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
